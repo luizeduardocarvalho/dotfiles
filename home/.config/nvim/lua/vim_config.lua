@@ -10,3 +10,5 @@ o.clipboard = 'unnamedplus'    -- share the system clipboard
 o.scrolloff = 16               -- keep cursor away from the screen edge
 o.undofile = true              -- persistent undo across sessions
 o.wrap = false                 -- no line wrapping
+o.foldlevelstart = 99          -- open all folds by default when entering a file
+o.signcolumn = 'yes'           -- always reserve the sign column so text doesn't shift

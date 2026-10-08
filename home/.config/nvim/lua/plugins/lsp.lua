@@ -26,6 +26,11 @@ return {
           })
           vim.lsp.enable('sourcekit')
 
+          -- rust-analyzer is installed via nix (not mason), so
+          -- mason-lspconfig's automatic_enable never enables it. Enable it
+          -- explicitly here; it picks up rust-analyzer from PATH.
+          vim.lsp.enable('rust_analyzer')
+
           vim.api.nvim_create_autocmd('LspAttach', {
             callback = function(args)
               local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -41,7 +46,10 @@ return {
     },
     opts = {
       ensure_installed = { 'lua_ls' },
-      automatic_enable = { exclude = { 'omnisharp' } },
+      -- roslyn_ls is managed by roslyn.nvim; excluding it here prevents a
+      -- second Roslyn client attaching to .cs buffers and fighting over
+      -- document sync.
+      automatic_enable = { exclude = { 'omnisharp', 'snyk_ls', 'roslyn_ls' } },
     },
   },
   {
