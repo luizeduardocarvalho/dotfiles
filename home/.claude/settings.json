@@ -13,7 +13,7 @@
       "Bash(gh run view:*)"
     ]
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command.sh"

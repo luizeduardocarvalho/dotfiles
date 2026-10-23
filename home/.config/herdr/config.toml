@@ -16,3 +16,6 @@ copy_mode  = "prefix+y"
 [theme]
 name = "rose-pine"
 auto_switch = false
+
+[ui]
+agent_panel_sort = "spaces"
