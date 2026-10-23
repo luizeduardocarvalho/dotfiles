@@ -59,6 +59,7 @@ in
       cc = "claude";
       claude = "CLAUDE_CONFIG_DIR=$HOME/.claude-account1 command claude";
       claude2 = "CLAUDE_CONFIG_DIR=$HOME/.claude-account2 command claude";
+      claude3 = "CLAUDE_CONFIG_DIR=$HOME/.claude-account3 command claude";
     };
   };
 
@@ -110,6 +111,12 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
 
   home.file.".claude/CLAUDE.md".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
+  home.file.".claude-account1/CLAUDE.md".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
+  home.file.".claude-account2/CLAUDE.md".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
+  home.file.".claude-account3/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".codex/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";

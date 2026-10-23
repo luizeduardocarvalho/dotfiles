@@ -11,3 +11,5 @@
   If something clearly looks off, even if it is not directly related to what you are doing, try to get it fixed along the way.
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
+- In shell commands, always use absolute paths (e.g. `git -C /abs/repo status`, `ls /abs/dir`) instead of relative paths.
+  When a `cd` is truly needed, `cd` to an absolute path, never a relative one like `cd ..` or `cd src`.
