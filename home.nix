@@ -9,12 +9,13 @@ in
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
-    ripgrep   
-    fd        
-    fzf       
-    jq      
+    ripgrep
+    fd
+    fzf
+    jq
     lazygit
     neovim
+    tree-sitter
     git
     gh
     direnv
@@ -27,20 +28,41 @@ in
     spotify-player
     firebase-tools
     uv
+    cargo
+    rustc
+    rustfmt
+    clippy
+    rust-analyzer
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables = {
     EDITOR = "nvim";
     PNPM_HOME = "${config.home.homeDirectory}/.local/share/pnpm";
+    # nixpkgs rustc does not ship the std sources, so rust-analyzer cannot
+    # resolve std/core without this. rustLibSrc is the standard library source.
+    RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
   };
   home.sessionPath = [
     "${config.home.homeDirectory}/.local/share/pnpm/bin"
     "${config.home.homeDirectory}/.local/bin"
+    # csharp-ls (C# language server) is a dotnet global tool. nixpkgs marks it
+    # badPlatform on aarch64-darwin, so it is installed via `dotnet tool` below
+    # and lands here.
+    "${config.home.homeDirectory}/.dotnet/tools"
   ];
 
   home.activation.graphifyy = lib.hm.dag.entryAfter [ "installPackages" ] ''
     $DRY_RUN_CMD ${pkgs.uv}/bin/uv tool install --quiet graphifyy \
       || echo "warning: 'uv tool install graphifyy' failed (offline?); run it manually later" >&2
+  '';
+
+  home.activation.csharpLs = lib.hm.dag.entryAfter [ "installPackages" ] ''
+    if [ -x /opt/homebrew/bin/dotnet ]; then
+      $DRY_RUN_CMD /opt/homebrew/bin/dotnet tool update --global csharp-ls \
+        || echo "warning: 'dotnet tool update --global csharp-ls' failed (offline?); run it manually later" >&2
+    else
+      echo "warning: dotnet not found; install .NET SDK, then run 'dotnet tool install --global csharp-ls'" >&2
+    fi
   '';
 
   programs.zsh = {
