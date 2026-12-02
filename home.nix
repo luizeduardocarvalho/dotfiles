@@ -43,6 +43,9 @@ in
     # nixpkgs rustc does not ship the std sources, so rust-analyzer cannot
     # resolve std/core without this. rustLibSrc is the standard library source.
     RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+    # pulumi-bin puts its bundled resource providers on PATH, and Pulumi would
+    # use those instead of the versions a program pins (gcp 9.2.0 for LabFlux)
+    PULUMI_IGNORE_AMBIENT_PLUGINS = "true";
   };
   home.sessionPath = [
     "${config.home.homeDirectory}/.local/share/pnpm/bin"
