@@ -1,4 +1,4 @@
-{ config, pkgs, lib, user, ... }:
+{ config, pkgs, pkgs-unstable, lib, user, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
@@ -22,9 +22,11 @@ in
     mise
     aerospace
     nerd-fonts.hack
-    nodejs_22
+    nodejs_26
     pnpm
-    pulumi
+    # pulumi-bin is Pulumi's official build: it ships the language plugins
+    # (pulumi-language-go for LabFlux's infra) that the source-built pulumi lacks
+    pkgs-unstable.pulumi-bin
     spotify-player
     firebase-tools
     uv

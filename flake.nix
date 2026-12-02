@@ -10,6 +10,9 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+
+    # For tools whose stable release lags too far behind, like the Pulumi CLI
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   };
 
 
@@ -26,7 +29,10 @@
 	        {
 	          home-manager.useGlobalPkgs = true;
 	          home-manager.useUserPackages = true;
-	          home-manager.extraSpecialArgs = { inherit user; };
+	          home-manager.extraSpecialArgs = {
+	            inherit user;
+	            pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.aarch64-darwin;
+	          };
 	          home-manager.users.${user} = import ./home.nix;
 	          home-manager.backupFileExtension = "hm-backup";
 	        }
